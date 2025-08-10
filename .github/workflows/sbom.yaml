@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   sbom:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     permissions:
       contents: write
@@ -24,7 +24,8 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
       - name: Install Kubernetes BOM
-        uses: kubernetes-sigs/release-actions/setup-bom@a30d93cf2aa029e1e4c8a6c79f766aebf429fddb # v0.3.1
+        uses: 
+          kubernetes-sigs/release-actions/setup-bom@a30d93cf2aa029e1e4c8a6c79f766aebf429fddb     # v0.3.1
 
       - name: Generate SBOM
         run: |

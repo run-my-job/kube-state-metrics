@@ -1,7 +1,7 @@
 name: openvex
 
 on:
-  workflow_dispatch:
+  workflow_dispatch: null
   release:
     types:
       - released
@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   vexctl:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     permissions:
       contents: write
@@ -27,8 +27,9 @@ jobs:
         # Refer: https://github.com/openvex/vexctl#operational-model
         name: Run vexctl
         with:
-            product: pkg:golang/k8s.io/kube-state-metrics/v2@${{ env.RELEASE_VERSION }}
-            file: kube-state-metrics.openvex.json
+          product: pkg:golang/k8s.io/kube-state-metrics/v2@${{ 
+            env.RELEASE_VERSION }}
+          file: kube-state-metrics.openvex.json
 
       - name: Upload OpenVEX document to GitHub Release
         env:
